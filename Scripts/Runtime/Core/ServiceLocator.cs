@@ -193,13 +193,11 @@ namespace BrunoMikoski.ServicesLocation
 
         public void UnregisterAllServices()
         {
-            List<object> activeInstances = new List<object>(serviceTypeToInstances.Count);
-            foreach (KeyValuePair<Type, object> typeToInstance in serviceTypeToInstances)
-                activeInstances.Add(typeToInstance.Value);
+            List<Type> activeTypes = new List<Type>(serviceTypeToInstances.Keys);
 
-            for (int i = activeInstances.Count - 1; i >= 0; i--)
+            for (int i = activeTypes.Count - 1; i >= 0; i--)
             {
-                UnregisterInstance(activeInstances[i]);
+                UnregisterInstance(activeTypes[i]);
             }
 
             serviceTypeToInstances.Clear();
