@@ -16,6 +16,10 @@ using TreeViewStateBase = UnityEditor.IMGUI.Controls.TreeViewState;
 #pragma warning disable CS0618
 #endif
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.ServicesLocation
 {
     public class AvailableServiceViewItem : TreeViewItemBase
@@ -28,8 +32,8 @@ namespace BrunoMikoski.ServicesLocation
         {
             get => ServiceLocatorSettings.Instance.IsServiceEnabled(ServiceAttribute);
             set => ServiceLocatorSettings.Instance.SetServiceEnabled(ServiceAttribute, value);
-        } 
-        
+        }
+
         public AvailableServiceViewItem(int id) : base(id)
         {
 
@@ -65,7 +69,7 @@ namespace BrunoMikoski.ServicesLocation
             return cachedDisplayDependencies;
         }
     }
-    
+
     public class AvailableServiceTreeView : TreeViewBase
     {
         private const string SORTED_COLUMN_INDEX_STATE_KEY = "AvailableServiceTreeView_sortedColumnIndex";
@@ -240,8 +244,11 @@ namespace BrunoMikoski.ServicesLocation
             }
         }
     }
-    
-    public class ServiceLocatorServicesTable 
+
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
+    public class ServiceLocatorServicesTable
     {
         private static readonly GUILayoutOption[] EMPTY_LAYOUT_OPTION = Array.Empty<GUILayoutOption>();
 
@@ -257,7 +264,7 @@ namespace BrunoMikoski.ServicesLocation
 
             // Column Tabble
             RenderTable();
-            
+
             RenderBottomPanel();
 
         }
@@ -271,7 +278,7 @@ namespace BrunoMikoski.ServicesLocation
             {
                 ServiceLocatorCodeGenerator.GenerateServicesClass();
             }
-            
+
 
             EditorGUILayout.EndHorizontal();
             EditorGUILayout.EndVertical();
@@ -287,12 +294,12 @@ namespace BrunoMikoski.ServicesLocation
             EditorGUILayout.EndHorizontal();
             EditorGUILayout.EndVertical();
         }
-        
+
         private static void RenderTable()
         {
             if (TREE_VIEW == null)
                 TREE_VIEW = new AvailableServiceTreeView();
-            
+
             if (TABLE_LIST_STYLE == null)
             {
                 TABLE_LIST_STYLE = new GUIStyle("CN Box");

@@ -10,6 +10,9 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 #endif
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace BrunoMikoski.ServicesLocation
 {
@@ -22,6 +25,9 @@ namespace BrunoMikoski.ServicesLocation
         }
     }
 
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     [Preserve]
     public class ServiceLocator : SingletonMonoBehaviour<ServiceLocator>
     {
@@ -110,14 +116,14 @@ namespace BrunoMikoski.ServicesLocation
             return false;
         }
 
-        
+
         public T GetInstance<T>() where T : class
         {
             Type type = typeof(T);
             return (T) GetRawInstance(type);
         }
-        
-        
+
+
         public bool TryGetRawInstance<T>(out T targetInstance) where T : class
         {
             Type type = typeof(T);
@@ -130,7 +136,7 @@ namespace BrunoMikoski.ServicesLocation
             targetInstance = null;
             return false;
         }
-        
+
         public bool TryGetRawInstance(Type targetType, out object targetInstance)
         {
             if (serviceTypeToInstances.TryGetValue(targetType, out targetInstance))
@@ -157,14 +163,14 @@ namespace BrunoMikoski.ServicesLocation
                 {
                     targetInstance = UnityEditor.AssetDatabase.LoadAssetAtPath(
                         UnityEditor.AssetDatabase.GUIDToAssetPath(guids[0]), targetType);
-                    
+
                     if (targetInstance != null)
                     {
                         serviceTypeToInstances.Add(targetType, targetInstance);
                         return true;
                     }
                 }
-#endif               
+#endif
                 return false;
             }
 
@@ -210,7 +216,7 @@ namespace BrunoMikoski.ServicesLocation
 
             serviceTypeToObservables.Clear();
         }
-        
+
         public void UnregisterInstance<T>()
         {
             Type type = typeof(T);
@@ -225,9 +231,9 @@ namespace BrunoMikoski.ServicesLocation
 
         public void UnregisterInstance(Type targetType)
         {
-            if (!serviceTypeToInstances.TryGetValue(targetType, out object serviceInstance)) 
+            if (!serviceTypeToInstances.TryGetValue(targetType, out object serviceInstance))
                 return;
-            
+
             DispatchOnUnregisteredService(targetType, serviceInstance);
             serviceTypeToInstances.Remove(targetType);
         }
