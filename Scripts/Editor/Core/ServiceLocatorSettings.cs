@@ -4,13 +4,20 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.ServicesLocation
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public class ServiceLocatorProjectSettingRegister
     {
         internal const string PROJECT_SERVICE_LOCATOR_PATH = "Project/ServiceLocator";
         private static DefaultAsset SCRIPTS_FOLDER;
-        
+
         [SettingsProvider]
         public static SettingsProvider CreateMyCustomSettingsProvider()
         {
@@ -33,7 +40,7 @@ namespace BrunoMikoski.ServicesLocation
 
                         DefaultAsset newFolder = EditorGUILayout.ObjectField("Default Scripts Folder", SCRIPTS_FOLDER, typeof(DefaultAsset), false) as DefaultAsset;
 
-                        
+
                         settings.ServicesFileName = EditorGUILayout.TextField("Services FileName", settings.ServicesFileName);
                         settings.ReferenceClassName = EditorGUILayout.TextField("Reference Class Name", settings.ReferenceClassName);
                         settings.TargetNamespace = EditorGUILayout.TextField("Namespace", settings.TargetNamespace);
@@ -53,16 +60,16 @@ namespace BrunoMikoski.ServicesLocation
                             ServiceLocatorServicesTable.Reload();
                             settings.Save();
                         }
-                        
+
                         EditorGUILayout.EndVertical();
                     }
-            
+
                     if (SCRIPTS_FOLDER == null)
                     {
                         EditorGUILayout.HelpBox($"When no folder is specified, a new folder will be created at Assets/Generated/{settings.GeneratedScriptsFolderPath}",
                             MessageType.Info);
                     }
-                    
+
                     ServiceLocatorServicesTable.DrawGeneratorWindow();
                 },
 
@@ -72,11 +79,13 @@ namespace BrunoMikoski.ServicesLocation
 
             return provider;
         }
-        
-        
+
+
     }
 
-
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     [Serializable]
     public class ServiceLocatorSettings
     {
@@ -106,12 +115,12 @@ namespace BrunoMikoski.ServicesLocation
                 return instance;
             }
         }
-        
+
         public static void Show()
         {
             SettingsService.OpenProjectSettings(ServiceLocatorProjectSettingRegister.PROJECT_SERVICE_LOCATOR_PATH);
         }
-        
+
         [SerializeField]
         private string generatedScriptsFolderPath = $"{DEFAULT_CODE_GENERATION_FOLDER_PATH}";
         public string GeneratedScriptsFolderPath
@@ -141,7 +150,7 @@ namespace BrunoMikoski.ServicesLocation
             set => referenceClassName = value;
         }
 
-        [SerializeField] 
+        [SerializeField]
         private bool generateStaticFileOnScriptReload;
 
 
@@ -154,16 +163,16 @@ namespace BrunoMikoski.ServicesLocation
         [SerializeField]
         private List<string> ignoredServicesWhenGenerating = new();
 
-        
-        [SerializeField] 
+
+        [SerializeField]
         private bool stripServiceFromNames = true;
         public bool StripServiceFromNames
         {
             get => stripServiceFromNames;
             set => stripServiceFromNames = value;
         }
-        
-        [SerializeField] 
+
+        [SerializeField]
         private bool stripIFromNames = true;
         public bool StripIFromNames
         {

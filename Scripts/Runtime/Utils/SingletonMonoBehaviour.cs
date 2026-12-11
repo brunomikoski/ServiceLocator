@@ -1,8 +1,15 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.ServicesLocation
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     [Preserve]
     public abstract class SingletonMonoBehaviour<T> : MonoBehaviour where T : Component
     {

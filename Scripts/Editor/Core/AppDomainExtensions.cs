@@ -4,8 +4,15 @@ using System.Reflection;
 using UnityEditor.Compilation;
 using Assembly = System.Reflection.Assembly;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.ServicesLocation
 {
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class AppDomainExtensions
     {
         private static IList<Type> cachedPlayerTypes;
